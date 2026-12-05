@@ -1,0 +1,86 @@
+kind: manifest
+schema: 2
+name: onet
+title: O*NET Database
+description: 'The O*NET Database (occupations, tasks, skills, abilities, knowledge, work activities, work context, interests, job zones and related tables) from the U.S. Department of Labor, Employment and Training Administration, licensed CC BY 4.0. Each of the 45 selected tables was converted to JSONL: one text record per row plus one table-definition record.'
+content:
+  languages:
+    - en
+license: CC-BY-4.0
+sources:
+  - name: O*NET® Database (U.S. Department of Labor, ETA)
+    source: O*NET® Database (U.S. Department of Labor, ETA)
+    version: "31.0"
+    input_formats:
+      - jsonl
+    license: CC-BY-4.0
+    license_evidence:
+      declaration: Creative Commons Attribution 4.0 International. This product includes information from the O*NET 31.0 Database by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA). Used under the CC BY 4.0 license. O*NET® is a trademark of USDOL/ETA. The original JSON tables were reformatted by waldo-corpus-prep into one text record per row (column titles added, empty values dropped) and each table's definition was added as a record; no values were otherwise changed. USDOL/ETA has not approved, endorsed, or tested these modifications.
+      url: https://www.onetcenter.org/license_db.html
+    url: https://www.onetcenter.org/db_releases.html
+    category: public-dataset
+    sha256: eec53150702e2fcc4a24a952f0f9ef2233b41d5d83ef45bdcc62d03e45c11731
+    content:
+      types:
+        - occupational-data
+      languages:
+        - en
+      geographies:
+        - US
+      selection: 'All JSON data tables of the O*NET Database download. Each of the 45 selected tables was converted to JSONL: one text record per row plus one table-definition record. The download''s readme .txt was not included.'
+      copyrighted: yes
+    acquisition:
+      basis: 'O*NET Database version 31.0 download db_31_0_json.zip (SHA-256: e88360b2d2375d15107b4f1c3dd7fec780d792d051b37a6a81fe8f1328af47aa, 21750584 bytes), downloaded from https://www.onetcenter.org/dl_files/database/db_31_0_json.zip; release listing: https://www.onetcenter.org/db_releases.html.'
+converted_by:
+  tool: waldo index ingest
+  version: 0.1.0-dev
+  profile: canonical-text-schema-2@sha256:530b79a6f26a4df57ddf757d2cd31ce6cb70910230872d1a79170a9ecc838ab7
+  recipe: parquet-go/0.30.1/zstd-6/page-1m/rg-64m/v9-privacy-redaction
+  tokenizer: tiktoken/cl100k_base
+record_schema: 2
+record_kind: pretrain
+assessment:
+  email_addresses:
+    detector: waldo/email-address-v1
+    records: 0
+  repetitive_content:
+    detector: waldo/gopher-ngram-repetition-v1
+    records: 1946
+  boilerplate_content:
+    detector: waldo/gopher-structural-duplication-v1
+    records: 0
+redaction:
+  policy: waldo/privacy-redaction-v1
+  names_retained: true
+  email_addresses: 0
+  ip_addresses: 0
+  phone_numbers: 0
+  mail_routing_headers: 0
+  credentials: 0
+shards:
+  - url: s3://ow-onet-corpus/onet/d8/05/d80526a8f0076145e4678a9cf0366dfeec226e61aaafa073010bbcc4f1000f0d
+    sha256: d80526a8f0076145e4678a9cf0366dfeec226e61aaafa073010bbcc4f1000f0d
+    license: CC-BY-4.0
+    sources:
+      - O*NET® Database (U.S. Department of Labor, ETA)
+    docs: 1120051
+    tokens: 123689328
+    bytes: 56440675
+    assessment:
+      email_addresses:
+        detector: waldo/email-address-v1
+        records: 0
+      repetitive_content:
+        detector: waldo/gopher-ngram-repetition-v1
+        records: 1946
+      boilerplate_content:
+        detector: waldo/gopher-structural-duplication-v1
+        records: 0
+    redaction:
+      policy: waldo/privacy-redaction-v1
+      names_retained: true
+      email_addresses: 0
+      ip_addresses: 0
+      phone_numbers: 0
+      mail_routing_headers: 0
+      credentials: 0
